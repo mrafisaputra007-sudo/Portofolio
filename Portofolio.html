@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Muhammad Rafi Saputra</title>
+    <!-- Menggunakan font editorial & monospace dari Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      :root {
+        --bg: #f8f7f4; /* Warna kertas hangat, bukan putih terang #FFF */
+        --text-main: #18181b; /* Hitam pekat tapi lembut di mata */
+        --text-muted: #52525b; /* Abu-abu untuk keterangan sekunder */
+        --border: #e4e4e7; /* Garis pemisah tipis */
+        --accent: #18181b;
+        --font-sans:
+          "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+        --font-mono: "IBM Plex Mono", monospace;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        background-color: var(--bg);
+        color: var(--text-main);
+        font-family: var(--font-sans);
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        padding: 4rem 1.5rem;
+      }
+
+      .container {
+        max-width: 720px;
+        margin: 0 auto;
+      }
+
+      /* Header & Navigasi */
+      header {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        margin-bottom: 5rem;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .brand {
+        font-family: var(--font-mono);
+        font-size: 0.9rem;
+        font-weight: 500;
+        letter-spacing: -0.02em;
+      }
+
+      nav a {
+        color: var(--text-muted);
+        text-decoration: none;
+        font-size: 0.9rem;
+        margin-left: 1.5rem;
+        transition: color 0.2s ease;
+      }
+
+      nav a:hover {
+        color: var(--text-main);
+      }
+
+      /* Bagian Intro */
+      .intro {
+        margin-bottom: 5.5rem;
+      }
+
+      .status {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        color: var(--text-muted);
+        margin-bottom: 1.5rem;
+      }
+
+      .status-dot {
+        width: 8px;
+        height: 8px;
+        background-color: #16a34a;
+        border-radius: 50%;
+      }
+
+      h1 {
+        font-size: 2rem;
+        font-weight: 600;
+        letter-spacing: -0.03em;
+        line-height: 1.25;
+        margin-bottom: 1.25rem;
+      }
+
+      .bio {
+        font-size: 1.05rem;
+        color: var(--text-muted);
+        max-width: 600px;
+      }
+
+      /* Judul Bagian */
+      .section-title {
+        font-family: var(--font-mono);
+        font-size: 0.8rem;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        color: var(--text-muted);
+        margin-bottom: 1.5rem;
+      }
+
+      /* Daftar Proyek (Tanpa Kotak-kotak/Card Berlebihan) */
+      .projects {
+        margin-bottom: 5.5rem;
+      }
+
+      .project-item {
+        padding: 1.75rem 0;
+        border-top: 1px solid var(--border);
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 1rem;
+        align-items: start;
+      }
+
+      .project-item:last-child {
+        border-bottom: 1px solid var(--border);
+      }
+
+      .project-title {
+        font-size: 1.1rem;
+        font-weight: 600;
+        margin-bottom: 0.4rem;
+      }
+
+      .project-title a {
+        color: var(--text-main);
+        text-decoration: none;
+      }
+
+      .project-title a:hover {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+
+      .project-desc {
+        font-size: 0.95rem;
+        color: var(--text-muted);
+        margin-bottom: 0.75rem;
+        max-width: 540px;
+      }
+
+      .project-tags {
+        font-family: var(--font-mono);
+        font-size: 0.78rem;
+        color: var(--text-muted);
+      }
+
+      .project-year {
+        font-family: var(--font-mono);
+        font-size: 0.85rem;
+        color: var(--text-muted);
+      }
+
+      /* Pengalaman & Keahlian */
+      .experience {
+        margin-bottom: 5.5rem;
+      }
+
+      .exp-item {
+        display: grid;
+        grid-template-columns: 140px 1fr;
+        gap: 1rem;
+        margin-bottom: 2rem;
+      }
+
+      .exp-date {
+        font-family: var(--font-mono);
+        font-size: 0.85rem;
+        color: var(--text-muted);
+      }
+
+      .exp-role {
+        font-weight: 600;
+        font-size: 1rem;
+      }
+
+      .exp-place {
+        font-size: 0.9rem;
+        color: var(--text-muted);
+        margin-bottom: 0.5rem;
+      }
+
+      .exp-detail {
+        font-size: 0.92rem;
+        color: var(--text-muted);
+      }
+
+      /* Footer & Kontak */
+      footer {
+        padding-top: 2rem;
+        border-top: 1px solid var(--border);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 1rem;
+        font-size: 0.9rem;
+      }
+
+      .social-links a {
+        color: var(--text-main);
+        text-decoration: none;
+        margin-right: 1.25rem;
+        font-family: var(--font-mono);
+        font-size: 0.85rem;
+      }
+
+      .social-links a:hover {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+
+      .copyright {
+        color: var(--text-muted);
+        font-size: 0.85rem;
+      }
+
+      /* Responsif untuk Layar HP */
+      @media (max-width: 600px) {
+        body {
+          padding: 2.5rem 1.25rem;
+        }
+        header {
+          flex-direction: column;
+          gap: 0.75rem;
+          margin-bottom: 3.5rem;
+        }
+        nav a {
+          margin-left: 0;
+          margin-right: 1.25rem;
+        }
+        h1 {
+          font-size: 1.65rem;
+        }
+        .project-item {
+          grid-template-columns: 1fr;
+        }
+        .exp-item {
+          grid-template-columns: 1fr;
+          gap: 0.25rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div class="brand"></div>
+        <nav>
+          <a href="#proyek">Proyek</a>
+          <a href="#pengalaman">Pengalaman</a>
+          <a href="#kontak">Kontak</a>
+        </nav>
+      </header>
+
+      <section class="intro">
+        <div class="status">
+          <span class="status-dot"></span>
+          Tersedia untuk peluang kerja & kolaborasi
+        </div>
+        <h1>
+          Halo, saya Muhammad Rafi Saputra. Fokus pada pengolahan data,
+          pengembangan web, dan sistem informasi.
+        </h1>
+        <p class="bio">
+          Lulusan Teknik Informatika yang terbiasa membangun solusi berbasis
+          data maupun aplikasi web fungsional. Saat ini tertarik pada peran di
+          bidang Data Science, IT Support, dan pengembangan sistem.
+        </p>
+      </section>
+
+      <section id="proyek" class="projects">
+        <h2 class="section-title">Proyek Pilihan</h2>
+
+        <article class="project-item">
+          <div>
+            <h3 class="project-title">
+              <a href="#" target="_blank"
+                >Analisis Sentimen Penanganan Banjir Jakarta</a
+              >
+            </h3>
+            <p class="project-desc">
+              Klasifikasi lebih dari 2.400 data teks dari media sosial X
+              menggunakan pembobotan TF-IDF, penyeimbangan data SMOTE, dan
+              algoritma Random Forest, dilengkapi antarmuka dasbor interaktif.
+            </p>
+            <div class="project-tags">
+              Python · Scikit-Learn · Streamlit · NLP
+            </div>
+          </div>
+          <div class="project-year">2026</div>
+        </article>
+
+        <article class="project-item">
+          <div>
+            <h3 class="project-title">
+              <a href="#" target="_blank">Sistem Informasi Profil Sekolah</a>
+            </h3>
+            <p class="project-desc">
+              Pengembangan situs web informasi resmi sekolah bersama tim untuk
+              mempermudah akses pengumuman akademik dan profil institusi bagi
+              siswa serta orang tua.
+            </p>
+            <div class="project-tags">
+              Web Development · PHP/MySQL · HTML/CSS
+            </div>
+          </div>
+          <div class="project-year">2025</div>
+        </article>
+
+        <article class="project-item">
+          <div>
+            <h3 class="project-title">
+              <a href="#" target="_blank">To-Do List & Life Dashboard</a>
+            </h3>
+            <p class="project-desc">
+              Aplikasi manajemen tugas harian berbasis peramban tanpa dependensi
+              eksternal, memanfaatkan penyimpanan lokal (Local Storage) untuk
+              pencatatan aktivitas secara cepat.
+            </p>
+            <div class="project-tags">HTML · CSS · Vanilla JavaScript</div>
+          </div>
+          <div class="project-year">2026</div>
+        </article>
+      </section>
+
+      <section id="pengalaman" class="experience">
+        <h2 class="section-title">Pengalaman</h2>
+
+        <div class="exp-item">
+          <div class="exp-date">2025</div>
+          <div>
+            <div class="exp-role">
+              Staf Administrasi & Pengembang Web (Kerja Praktek)
+            </div>
+            <div class="exp-place">Institusi Pendidikan</div>
+            <p class="exp-detail">
+              Menangani validasi dan penginputan data siswa baru secara
+              terstruktur menggunakan spreadsheet, serta terlibat dalam tim
+              pengembangan situs web profil sekolah.
+            </p>
+          </div>
+        </div>
+
+        <div class="exp-item">
+          <div class="exp-date">2026</div>
+          <div>
+            <div class="exp-role">Pelatihan LLM & Integrasi API</div>
+            <div class="exp-place">Program Pelatihan Intensif</div>
+            <p class="exp-detail">
+              Mempelajari pemanfaatan model bahasa besar dan integrasi API untuk
+              kebutuhan pengolahan data serta otomatisasi alur kerja.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <footer id="kontak">
+        <div class="social-links">
+          <a
+            href="https://github.com/mrafisaputra007-sudo/Portofolio.git"
+            target="_blank"
+            >GitHub</a
+          >
+        </div>
+        <div class="copyright">© 2026 Muhammad Rafi Saputra</div>
+      </footer>
+    </div>
+  </body>
+</html>
